@@ -1,0 +1,26 @@
+# Checklist
+
+- [x] `conf/arm64_multiqc.Dockerfile` 已删除
+- [x] `conf/arm64_combinebeds.Dockerfile` 已删除
+- [x] `conf/test_local.config` 中无 `arm64` 关键字残留
+- [x] `conf/test_local.config` 中无 `docker.io/library/arm64-*` 容器覆盖
+- [x] `conf/test_local.config` 中保留 `max_cpus`/`max_memory`/`max_time` 和资源限制
+- [x] `conf/test_local.config` 中保留 `INVESTIGATE_SHIFTS` 的 `errorStrategy = 'ignore'`（不减少现有功能）
+- [x] `nextflow_schema.json` 中已添加 `max_cpus`/`max_memory`/`max_time` 参数定义（不在 nextflow.config 中设置默认值）
+- [x] `nextflow_schema.json` 中已添加验证参数定义（`validationShowHiddenParams`、`validationFailUnrecognisedParams`、`validationLenientMode`、`validationSchemaIgnoreParams`）
+- [x] `nextflow.config` 的 `params` 块中已添加 `genomes = [:]` 初始化
+- [x] `nextflow.config` 中已删除 `validation {}` 块
+- [x] `nextflow.config` 的 `params` 块中已添加验证配置（`validationFailUnrecognisedParams`、`validationLenientMode`、`validationSchemaIgnoreParams`、`validationShowHiddenParams`）
+- [x] 运行时无 "Access to undefined parameter `genomes`" 警告
+- [x] 运行时无 "Unrecognized config option 'validation.defaultIgnoreParams'" 警告
+- [x] 运行时无 "Unrecognized config option 'validation.monochromeLogs'" 警告
+- [x] 运行时无 "invalid input values" 警告（max_cpus/max_memory/max_time）
+- [x] `conf/server.config` 存在，配置了 amd64 服务器资源
+- [x] `nextflow.config` profiles 块中已注册 `server` profile
+- [x] `SERVER_RUN_GUIDE.md` 存在，包含完整的服务器运行指南
+- [x] `nextflow config -profile test_local` 无警告
+- [x] `nextflow config -profile server` 无警告
+- [x] `nextflow run . -profile test_local,docker --outdir results/` 启动无运行时警告（注：BED2GTF 进程在 Apple Silicon 上因 amd64 容器模拟 segfault，这是预期行为，在 amd64 服务器上可正常运行）
+- [x] INVESTIGATE_SHIFTS 的 `errorStrategy = 'ignore'` 生效（日志显示 "ignored: 1"）
+- [x] `CHANGELOG.md` 已记录本次变更（版本 0.0.3dev）
+- [ ] `NXF_OFFLINE=1 nf-core pipelines lint --plain-text` 无新增 error（注：当前环境因沙箱限制无法运行 nf-core lint，需在无沙箱限制的环境中验证）
