@@ -79,5 +79,5 @@ workflow MIRNA_PREDICTION {
     }
 
     emit:
-    versions = ch_versions
+    ch_versions.map { v -> v }
 }

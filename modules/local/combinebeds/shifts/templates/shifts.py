@@ -84,7 +84,8 @@ metrics = {
 for metric, title in metrics.items():
     n_unique = df.filter(pl.col("metric") == metric).select("value").n_unique("value")
     df_ = df.filter(pl.col("metric") == metric)
-    plot = df_.plot.bar(x="max_shift:N", y="count", color=f"value:{("Q" if n_unique > 10 else "N")}", column="consider_strand")
+    color_type = "Q" if n_unique > 10 else "N"
+    plot = df_.plot.bar(x="max_shift:N", y="count", color=f"value:{color_type}", column="consider_strand")
     plot = plot.properties(title=title)
 
     plot_file = f"{metric}.png"

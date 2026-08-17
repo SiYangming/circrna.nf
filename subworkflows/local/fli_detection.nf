@@ -44,7 +44,7 @@ workflow FLI_DETECTION {
 
     if (fli_tools.contains('jccirc')) {
         JCCIRC(ch_reads, ch_bsj_annotation, ch_bsj_reads, ch_fasta, ch_gtf)
-        ch_versions = ch_versions.mix(JCCIRC.out.versions)
+        ch_versions = ch_versions.mix(JCCIRC.out)
     }
 
     if (fli_tools.contains('circtools')) {

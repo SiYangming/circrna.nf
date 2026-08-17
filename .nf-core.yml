@@ -1,4 +1,4 @@
-nf_core_version: 4.0.2
+nf_core_version: 3.5.2
 repository_type: pipeline
 template:
   author: Barry Digby, Nico Trummer
@@ -12,6 +12,14 @@ template:
 lint:
   files_exist:
     - .github/workflows/linting_comment.yml
+    - .github/CONTRIBUTING.md
   files_unchanged:
+    - .github/PULL_REQUEST_TEMPLATE.md
     - .github/workflows/branch.yml
+    - .github/workflows/linting_comment.yml
     - .github/workflows/linting.yml
+    - assets/nf-core-circrna_logo_light.png
+    - .prettierignore
+  pipeline_todos: false
+  local_component_structure: false
+  readme: false

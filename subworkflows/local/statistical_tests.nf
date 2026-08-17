@@ -73,5 +73,5 @@ workflow STATISTICAL_TESTS {
     ch_versions = ch_versions.mix(CIRIQUANT_DE.out.versions)
 
     emit:
-    versions = ch_versions
+    ch_versions.map { v -> v }
 }

@@ -16,5 +16,5 @@ workflow CIRCTOOLS_LONGREAD {
     ch_versions = ch_versions.mix(CIRCTOOLS_NANOPORE.out.versions)
 
     emit:
-    versions = ch_versions
+    ch_versions.map { v -> v }
 }

@@ -37,5 +37,5 @@ workflow JCCIRC {
     ch_versions = ch_versions.mix(MAIN.out.versions)
 
     emit:
-    versions = ch_versions
+    ch_versions.map { v -> v }
 }

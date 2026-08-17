@@ -16,6 +16,5 @@ process COMBINEBEDS_SHIFTS {
     path "versions.yml", emit: versions
 
     script:
-    prefix      = task.ext.prefix      ?: "${meta.id}"
     template "shifts.py"
 }

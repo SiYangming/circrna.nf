@@ -90,42 +90,45 @@ if len(df_filtered) == 0:
 
 df_filtered.to_csv("${prefix}.${suffix}", sep="\\t", header=False, index=False)
 
-# Plots
+# Plots (non-critical visualization; wrapped to avoid matplotlib/upsetplot version mismatch)
 
 for col in ["samples", "tools"]:
-    series = df_aggregated[col]
-    if series.explode().nunique() <= 1:
-        continue
-    memberships = series.to_list()
-    dataset = upsetplot.from_memberships(memberships)
+    try:
+        series = df_aggregated[col]
+        if series.explode().nunique() <= 1:
+            continue
+        memberships = series.to_list()
+        dataset = upsetplot.from_memberships(memberships)
 
-    n_combinations = 50
+        n_combinations = 50
 
-    # Limit to top n_combinations largest combinations if there are more than n_combinations
-    if len(dataset) > n_combinations:
-        dataset = dataset.nlargest(n_combinations)
+        # Limit to top n_combinations largest combinations if there are more than n_combinations
+        if len(dataset) > n_combinations:
+            dataset = dataset.nlargest(n_combinations)
 
-    upsetplot.plot(dataset,
-                   orientation='horizontal',
-                   show_counts=True,
-                   subset_size="count")
-    plot_file = f"{prefix}_{col}.upset.png"
-    plt.savefig(plot_file)
-    plt.close()
+        upsetplot.plot(dataset,
+                       orientation='horizontal',
+                       show_counts=True,
+                       subset_size="count")
+        plot_file = f"{prefix}_{col}.upset.png"
+        plt.savefig(plot_file)
+        plt.close()
 
-    image_string = base64.b64encode(open(plot_file, "rb").read()).decode("utf-8")
-    image_html = f'<div class="mqc-custom-content-image"><img src="data:image/png;base64,{image_string}" /></div>'
+        image_string = base64.b64encode(open(plot_file, "rb").read()).decode("utf-8")
+        image_html = f'<div class="mqc-custom-content-image"><img src="data:image/png;base64,{image_string}" /></div>'
 
-    multiqc = {
-        'id': f"{meta_id}_upset_{col}",
-        'parent_id': "upset_plots",
-        'parent_name': 'UpSet Plots',
-        'parent_description': 'UpSet plots showing the overlap between tools for each sample',
-        'section_name': f'UpSet {col}: {meta_id} ',
-        'description': f'UpSet plot showing the overlap between {col} for {meta_id}',
-        'plot_type': 'image',
-        'data': image_html
-    }
+        multiqc = {
+            'id': f"{meta_id}_upset_{col}",
+            'parent_id': "upset_plots",
+            'parent_name': 'UpSet Plots',
+            'parent_description': 'UpSet plots showing the overlap between tools for each sample',
+            'section_name': f'UpSet {col}: {meta_id} ',
+            'description': f'UpSet plot showing the overlap between {col} for {meta_id}',
+            'plot_type': 'image',
+            'data': image_html
+        }
 
-    with open(f"{prefix}_{col}.upset_mqc.json", "w") as f:
-        f.write(json.dumps(multiqc, indent=4))
+        with open(f"{prefix}_{col}.upset_mqc.json", "w") as f:
+            f.write(json.dumps(multiqc, indent=4))
+    except Exception as e:
+        print(f"Warning: failed to generate UpSet plot for {col}: {e}", flush=True)

@@ -1,0 +1,7 @@
+sample,fastq_1,fastq_2
+cel_N2_1,/Users/siyangming/nextflow_nf_core/circrna.nf/testdatasets/fastq/N2_rep1_1.fastq.gz,/Users/siyangming/nextflow_nf_core/circrna.nf/testdatasets/fastq/N2_rep1_2.fastq.gz
+cel_N2_2,/Users/siyangming/nextflow_nf_core/circrna.nf/testdatasets/fastq/N2_rep2_1.fastq.gz,/Users/siyangming/nextflow_nf_core/circrna.nf/testdatasets/fastq/N2_rep2_2.fastq.gz
+cel_N2_3,/Users/siyangming/nextflow_nf_core/circrna.nf/testdatasets/fastq/N2_rep3_1.fastq.gz,/Users/siyangming/nextflow_nf_core/circrna.nf/testdatasets/fastq/N2_rep3_2.fastq.gz
+fust1_1,/Users/siyangming/nextflow_nf_core/circrna.nf/testdatasets/fastq/fust1_rep1_1.fastq.gz,/Users/siyangming/nextflow_nf_core/circrna.nf/testdatasets/fastq/fust1_rep1_2.fastq.gz
+fust1_2,/Users/siyangming/nextflow_nf_core/circrna.nf/testdatasets/fastq/fust1_rep2_1.fastq.gz,/Users/siyangming/nextflow_nf_core/circrna.nf/testdatasets/fastq/fust1_rep2_2.fastq.gz
+fust1_3,/Users/siyangming/nextflow_nf_core/circrna.nf/testdatasets/fastq/fust1_rep3_1.fastq.gz,/Users/siyangming/nextflow_nf_core/circrna.nf/testdatasets/fastq/fust1_rep3_2.fastq.gz

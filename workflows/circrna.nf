@@ -99,7 +99,7 @@ workflow CIRCRNA {
             ch_cat_fastq,
             "hg38"
         )
-        ch_versions = ch_versions.mix(LONGREAD.out.versions)
+        ch_versions = ch_versions.mix(LONGREAD.out)
     } else {
         // MODULE: Run FastQC, trimgalore!
         FASTQC_TRIMGALORE (
@@ -199,7 +199,7 @@ workflow CIRCRNA {
                 QUANTIFICATION.out.circ,
                 QUANTIFICATION.out.rds
             )
-            ch_versions = ch_versions.mix(MIRNA_PREDICTION.out.versions)
+            ch_versions = ch_versions.mix(MIRNA_PREDICTION.out)
         }
 
         //
@@ -213,7 +213,7 @@ workflow CIRCRNA {
             QUANTIFICATION.out.stringtie,
             ch_phenotype
         )
-        ch_versions = ch_versions.mix(STATISTICAL_TESTS.out.versions)
+        ch_versions = ch_versions.mix(STATISTICAL_TESTS.out)
 
     }
 
@@ -242,6 +242,7 @@ workflow CIRCRNA {
 
     ch_multiqc_logo_files = ch_multiqc_logo
         .collect()
+        .ifEmpty([])
         .map { logos -> [logos] }       // double-wrap so combine appends [logos] as one element
 
     MULTIQC (
