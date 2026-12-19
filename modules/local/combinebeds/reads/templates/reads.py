@@ -20,7 +20,7 @@ meta_id = "${meta.id}"
 dfs = []
 
 for path, tool in zip(bed_files, tools):
-    df = pl.scan_csv(path, separator="\\t", has_header=False)
+    df = pl.scan_csv(path, separator="\\t", has_header=False, schema_overrides={"column_1": pl.Utf8})
     df = df.with_columns(tool=pl.lit(tool))
     dfs.append(df)
 

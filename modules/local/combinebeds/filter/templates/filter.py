@@ -56,7 +56,8 @@ prefix = "${prefix}"
 df = pl.scan_csv("*.bed",
                  separator="\\t",
                  has_header=False,
-                 new_columns=["chr", "start", "end", "name", "score", "strand", "sample", "tool"])
+                 new_columns=["chr", "start", "end", "name", "score", "strand", "sample", "tool"],
+                 schema_overrides={"chr": pl.Utf8, "name": pl.Utf8, "score": pl.Utf8, "strand": pl.Utf8})
 
 df = df.group_by("chr", "start", "end", "strand").agg(tools=pl.col("tool").unique(), samples=pl.col("sample").unique())
 

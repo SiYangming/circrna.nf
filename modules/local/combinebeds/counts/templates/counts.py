@@ -32,7 +32,8 @@ bed_paths = "${beds}".split()
 columns = ["chr", "start", "end", "name", "score", "strand"]
 
 try:
-    df_candidates = pl.scan_csv(candidate_path, has_header=False, separator="\\t", new_columns=columns, raise_if_empty=True)
+    df_candidates = pl.scan_csv(candidate_path, has_header=False, separator="\\t", new_columns=columns, raise_if_empty=True,
+                                schema_overrides={"chr": pl.Utf8, "name": pl.Utf8, "score": pl.Utf8, "strand": pl.Utf8})
 except pl.exceptions.NoDataError:
     print("No data in ${candidates}")
     with open(f"{prefix}.{suffix}", "w") as f:
@@ -43,7 +44,8 @@ df_candidates = df_candidates.select(columns)
 df_candidates = df_candidates.with_columns(sample=pl.lit("candidate"), tool=pl.lit("candidate"), score=pl.lit(None))
 
 try:
-    df = pl.scan_csv(bed_paths, has_header=False, separator="\\t", new_columns=columns + ["sample", "tool"], raise_if_empty=True)
+    df = pl.scan_csv(bed_paths, has_header=False, separator="\\t", new_columns=columns + ["sample", "tool"], raise_if_empty=True,
+                     schema_overrides={"chr": pl.Utf8, "name": pl.Utf8, "score": pl.Utf8, "strand": pl.Utf8})
 except pl.exceptions.NoDataError:
     print("No data in ${beds}")
     with open(f"{prefix}.{suffix}", "w") as f:

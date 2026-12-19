@@ -31,7 +31,8 @@ try:
                         separator="\\t",
                         has_header=False,
                         raise_if_empty=True,
-                        new_columns=["chr", "start", "end", "name", "score", "strand", "sample", "tool"])
+                        new_columns=["chr", "start", "end", "name", "score", "strand", "sample", "tool"],
+                        schema_overrides={"chr": pl.Utf8, "name": pl.Utf8, "score": pl.Utf8, "strand": pl.Utf8})
 except pl.exceptions.NoDataError:
     exit(0)
 

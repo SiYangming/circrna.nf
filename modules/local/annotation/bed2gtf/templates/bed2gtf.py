@@ -27,7 +27,11 @@ columns = ['chr', 'start', 'end', 'name', 'score', 'strand',
             'index', 'flankIntron'
             ]
 try:
-    df = pl.scan_csv('${bed12}', separator='\\t', has_header=False, new_columns=columns, raise_if_empty=True)
+    df = pl.scan_csv('${bed12}', separator='\\t', has_header=False, new_columns=columns, raise_if_empty=True,
+                     schema_overrides={'chr': pl.Utf8, 'name': pl.Utf8, 'score': pl.Utf8, 'strand': pl.Utf8,
+                                       'itemRgb': pl.Utf8, 'exonSizes': pl.Utf8, 'exonStarts': pl.Utf8,
+                                       'readNumber': pl.Utf8, 'circType': pl.Utf8, 'gene': pl.Utf8,
+                                       'transcript': pl.Utf8, 'index': pl.Utf8, 'flankIntron': pl.Utf8})
 except pl.exceptions.NoDataError:
     with open('${prefix}.${suffix}', 'w') as f:
         f.write('')
